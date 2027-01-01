@@ -201,6 +201,19 @@ const handler = createMcpHandler(createServer);
 
 export default {
   fetch(request, env, ctx) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/.well-known/openai-apps-challenge") {
+      return new Response(
+        "lB9DimXXGX_GYYjWTCBwMOkChjG9pu68ROcc7ktFf9Y",
+        {
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
+        }
+      );
+    }
+
     return handler(request, env, ctx);
   }
 };
