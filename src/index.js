@@ -132,10 +132,17 @@ function createServer() {
 
   server.registerTool(
     "calculate_jor_v31",
-    {
-      description:
-        "Calculate JOR V3.1 SOP, flight-adjusted P, NHP, likelihoods, and Bayesian posterior from reviewed C, E, and raw P scores. This tool performs calculations only; it does not independently assess evidence.",
-      inputSchema: {
+{
+  description:
+    "Calculate JOR V3.1 SOP, flight-adjusted P, NHP, likelihoods, and Bayesian posterior from reviewed C, E, and raw P scores. This tool performs calculations only; it does not independently assess evidence.",
+
+  annotations: {
+    readOnlyHint: true,
+    destructiveHint: false,
+    openWorldHint: false
+  },
+
+  inputSchema: {
         C: z.number().min(0.30).max(0.85)
           .describe("Reviewed C score, from 0.30 to 0.85."),
         E: z.number().min(0.30).max(0.85)
